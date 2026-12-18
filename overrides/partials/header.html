@@ -1,0 +1,37 @@
+{#-
+  Kahil Consulting header: the theme's header (search, menu button) with the
+  website's logo, links and "Book a free Storage Check" button.
+  Based on zensical_ui/templates/partials/header.html; keep the data-md-component
+  attributes and the __drawer / __search labels, the theme's scripts need them.
+-#}
+<header class="md-header md-header--shadow kc-header" data-md-component="header">
+  <nav class="md-header__inner md-grid kc-header__inner" aria-label="{{ lang.t('header') }}">
+    <a href="{{ config.extra.website }}" class="md-header__button md-logo kc-logo" aria-label="Kahil Consulting home" data-md-component="logo">
+      <img src="{{ 'assets/kahil-logo.png' | url }}" alt="Kahil Consulting" width="156" height="46">
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      {% set icon = config.theme.icon.menu or "material/menu" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+      <span class="md-visually-hidden">{{ lang.t('nav') }}</span>
+    </label>
+    <div class="md-header__title kc-header__title" data-md-component="header-title">
+      <a class="kc-docs-home" href="{{ nav.homepage.url | url }}">Storage Extractor <span>docs</span></a>
+    </div>
+    {% if "search" in config.plugins %}
+      {% set search = config.plugins["search"] | attr("config") %}
+      {% if search.enabled %}
+        <label class="md-header__button md-icon" for="__search">
+          {% set icon = config.theme.icon.search or "material/magnify" %}
+          {% include ".icons/" ~ icon ~ ".svg" %}
+          <span class="md-visually-hidden">{{ lang.t('search') }}</span>
+        </label>
+        {% include "partials/search.html" %}
+      {% endif %}
+    {% endif %}
+    <div class="kc-nav-links">
+      <a href="{{ config.extra.product_page }}">Product</a>
+      <a href="{{ config.extra.website }}">kahilconsulting.com</a>
+      <a href="{{ config.extra.contact }}" class="kc-btn-nav">Book a free Storage Check</a>
+    </div>
+  </nav>
+</header>

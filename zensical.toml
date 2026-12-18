@@ -1,0 +1,63 @@
+[project]
+site_name = "Storage Extractor documentation"
+site_url = "https://docs.kahilconsulting.com/"
+site_description = "Storage Extractor by Kahil Consulting moves old Dataverse records into your own Azure, keeps them readable in the app, and frees up Dataverse storage."
+site_author = "Kahil Consulting"
+copyright = "&copy; 2026 Kahil Consulting Pty Ltd. All rights reserved."
+
+nav = [
+  { "Overview" = "index.md" },
+  { "Security and your data" = "security.md" },
+  { "Safe deletes" = "safe-deletes.md" },
+  { "Requirements" = "requirements.md" },
+]
+
+extra_css = ["stylesheets/kc.css"]
+
+[project.extra]
+website = "https://kahilconsulting.com/"
+product_page = "https://kahilconsulting.com/storage-extractor.html"
+contact = "https://kahilconsulting.com/#contact"
+generator = false
+
+[project.theme]
+custom_dir = "overrides"
+language = "en"
+logo = "assets/kahil-logo.png"
+favicon = "assets/favicon.png"
+features = [
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+# Same font as kahilconsulting.com
+[project.theme.font]
+text = "Inter"
+code = "JetBrains Mono"
+
+# Light only, like the website. Colours are set in stylesheets/kc.css.
+[project.theme.palette]
+scheme = "default"
+primary = "custom"
+accent = "custom"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.superfences = {}
+pymdownx.smartsymbols = {}
