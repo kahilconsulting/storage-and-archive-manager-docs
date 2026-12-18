@@ -23,7 +23,14 @@
   --kc-radius: 12px;
   --kc-radius-lg: 20px;
   --kc-nav-h: 80px;
+  --kc-page-w: 1440px;         /* header, page and footer width */
 }
+
+/* The theme enlarges everything on wide screens (137.5% from 1600px, 150% from
+   2000px). Keep one size, like the website: 1rem = 20px at every width. */
+html { font-size: 125%; }
+@media screen and (min-width: 100em) { html { font-size: 125%; } }
+@media screen and (min-width: 125em) { html { font-size: 125%; } }
 
 [data-md-color-primary="custom"], [data-md-color-accent="custom"], :root {
   --md-primary-fg-color: var(--kc-primary);
@@ -49,7 +56,7 @@ body { -webkit-font-smoothing: antialiased; color: var(--kc-text); }
   box-shadow: none;
 }
 .md-header.kc-header.md-header--shadow { box-shadow: none; }
-.kc-header__inner { height: var(--kc-nav-h); align-items: center; max-width: 1200px; padding: 0 24px; }
+.kc-header__inner { height: var(--kc-nav-h); align-items: center; max-width: var(--kc-page-w); padding: 0 24px; }
 .kc-header .md-header__button { color: var(--kc-text); }
 .kc-header .md-logo { padding: 0; margin: 0 16px 0 0; }
 .kc-header .md-logo img { height: 46px; width: auto; }
@@ -93,8 +100,9 @@ body { -webkit-font-smoothing: antialiased; color: var(--kc-text); }
 
 /* ---------- Page and type ---------- */
 .md-main { background: #FFFFFF; }
-.md-grid { max-width: 1200px; }
-.md-typeset { font-size: 0.85rem; line-height: 1.7; color: var(--kc-text); }
+.md-grid { max-width: var(--kc-page-w); }
+/* 16px body text, as on kahilconsulting.com */
+.md-typeset { font-size: 0.8rem; line-height: 1.7; color: var(--kc-text); }
 .md-typeset h1 {
   font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
   color: var(--kc-text); font-size: 2.1em; margin-bottom: 0.6em;
@@ -109,7 +117,7 @@ body { -webkit-font-smoothing: antialiased; color: var(--kc-text); }
 .md-typeset strong { color: var(--kc-text); }
 .md-typeset a { font-weight: 500; }
 .md-typeset a:hover { color: var(--kc-primary-dark); }
-.md-typeset .lead { font-size: 1.1em; color: var(--kc-text-secondary); max-width: 46em; }
+.md-typeset .lead { font-size: 1.05em; color: var(--kc-text-secondary); max-width: 46em; }
 
 /* Tables like the website's comparison table */
 .md-typeset table:not([class]) {
@@ -204,7 +212,7 @@ body { -webkit-font-smoothing: antialiased; color: var(--kc-text); }
 .md-footer__link:hover { color: #FFFFFF; }
 .kc-footer { padding: 56px 24px 28px; }
 .kc-footer__inner {
-  max-width: 1200px; margin: 0 auto 40px; display: grid; grid-template-columns: 1.2fr 2.4fr; gap: 64px;
+  max-width: var(--kc-page-w); margin: 0 auto 40px; display: grid; grid-template-columns: 1.2fr 2.4fr; gap: 64px;
 }
 .kc-footer__logo { height: 42px; width: auto; display: block; margin-bottom: 20px; }
 .kc-footer__contact { display: flex; flex-direction: column; gap: 5px; }
@@ -218,7 +226,7 @@ body { -webkit-font-smoothing: antialiased; color: var(--kc-text); }
 .kc-footer__col a { display: block; font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-bottom: 10px; transition: color 0.2s; }
 .kc-footer__col a:hover { color: #FFFFFF; }
 .kc-footer__bottom {
-  max-width: 1200px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 22px;
+  max-width: var(--kc-page-w); margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 22px;
   text-align: center; font-size: 0.68rem; color: rgba(255,255,255,0.45);
 }
 .kc-footer__bottom p { margin: 0; }
@@ -236,3 +244,7 @@ body { -webkit-font-smoothing: antialiased; color: var(--kc-text); }
   .md-typeset .kc-hero { padding: 28px 22px; border-radius: var(--kc-radius); }
   .md-typeset .kc-hero h1 { font-size: 1.8em; }
 }
+
+/* Tables fill the column, so they line up with each other */
+.md-typeset .md-typeset__scrollwrap, .md-typeset .md-typeset__table { display: block; width: 100%; }
+.md-typeset .md-typeset__table table:not([class]) { display: table; width: 100%; }
