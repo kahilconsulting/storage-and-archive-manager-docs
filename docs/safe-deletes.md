@@ -1,13 +1,13 @@
 ---
 title: Safe deletes
-description: The six checks every email passes before Storage Extractor removes it from Dataverse, plus holds and the deletion register.
+description: The six checks every email passes before Storage and Archive Manager removes it from Dataverse, plus holds and the deletion register.
 ---
 
 # Safe deletes
 
-<p class="lead">Storage Extractor removes an email from Dataverse only when six checks all say yes. If any one says no, the email stays where it is, and its archived copy stays too.</p>
+<p class="lead">Storage and Archive Manager removes an email from Dataverse only when six checks all say yes. If any one says no, the email stays where it is, and its archived copy stays too.</p>
 
-Deletes are off when Storage Extractor is installed. In this release it deletes **emails only**, together with their recipients, attachments and notes. Records of other tables can be archived and viewed, but they stay in Dataverse.
+Deletes are off when Storage and Archive Manager is installed. In this release it deletes **emails only**, together with their recipients, attachments and notes. Records of other tables can be archived and viewed, but they stay in Dataverse.
 
 ## The six checks
 

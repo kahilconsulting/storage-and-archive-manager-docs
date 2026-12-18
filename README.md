@@ -1,6 +1,6 @@
-# Storage Extractor documentation
+# Storage and Archive Manager documentation
 
-Public documentation for Storage Extractor by Kahil Consulting, published at https://docs.kahilconsulting.com/.
+Public documentation for Storage and Archive Manager by Kahil Consulting, published at https://docs.kahilconsulting.com/.
 
 Everything in this repository is public, including its history. Never commit client names, pricing, internal
 environment names or IDs, or anything from the product's private repository that is not written for prospects.

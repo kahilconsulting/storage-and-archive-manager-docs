@@ -1,6 +1,6 @@
 ---
 title: Requirements
-description: What you need before installing Storage Extractor, what it creates in Azure, how long the backlog takes and what it costs to run.
+description: What you need before installing Storage and Archive Manager, what it creates in Azure, how long the backlog takes and what it costs to run.
 ---
 
 # Requirements
@@ -13,7 +13,7 @@ description: What you need before installing Storage Extractor, what it creates 
 - **An Azure subscription** in the same Microsoft tenant as the environment.
 - **Virtual connectors in Dataverse**, a free Microsoft app installed from the Power Platform admin center. The app reads the archive through it.
 
-Each Dataverse environment gets its own Storage Extractor installation.
+Each Dataverse environment gets its own Storage and Archive Manager installation.
 
 ## What we ask from your IT team
 
@@ -39,7 +39,7 @@ Once per environment, before the install:
 | Application Insights, Log Analytics and alert rules | Monitoring and email alerts |
 | Managed identities | How each service signs in, without passwords |
 
-**In your Dataverse environment**, one managed solution: the Storage Extractor app, its security roles, the archived tables and the settings.
+**In your Dataverse environment**, one managed solution: the Storage and Archive Manager app, its security roles, the archived tables and the settings.
 
 There are no plug-ins and no custom server-side code inside Dataverse.
 
@@ -57,7 +57,7 @@ A large backlog is moved in stages. As a guide, 10 million emails take two to th
 
 ## What it costs to run
 
-Storage Extractor runs on your Azure subscription, so you pay Azure directly for what it uses. As an estimate at Microsoft list prices in Australia East, for a production archive of about 100 GB:
+Storage and Archive Manager runs on your Azure subscription, so you pay Azure directly for what it uses. As an estimate at Microsoft list prices in Australia East, for a production archive of about 100 GB:
 
 | Item | About, a month |
 | --- | --- |

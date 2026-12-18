@@ -1,14 +1,14 @@
 ---
 title: Overview
-description: What Storage Extractor does, how it works, and what is in the current release.
+description: What Storage and Archive Manager does, how it works, and what is in the current release.
 ---
 
 <div class="kc-hero" markdown>
-<span class="kc-tag">Storage Extractor documentation</span>
+<span class="kc-tag">Storage and Archive Manager documentation</span>
 
 # Free up your Dataverse storage. <span class="kc-gradient">Keep every record.</span>
 
-Storage Extractor moves old emails and records out of Dataverse into an archive in your own Azure, keeps them readable in your app, and brings any record back when you need it.
+Storage and Archive Manager moves old emails and records out of Dataverse into an archive in your own Azure, keeps them readable in your app, and brings any record back when you need it.
 
 <div class="kc-cta">
 <a class="kc-btn" href="https://kahilconsulting.com/#contact">Book a free Storage Check</a>
@@ -18,9 +18,9 @@ Storage Extractor moves old emails and records out of Dataverse into an archive 
 
 ## What it is
 
-Storage Extractor is a Kahil Consulting product for Microsoft Dataverse, the platform under Dynamics 365 and Power Apps. It is installed in your own Microsoft tenant: the archive is an Azure SQL database in your Azure subscription, in the region you choose. Kahil Consulting does not hold your data.
+Storage and Archive Manager is a Kahil Consulting product for Microsoft Dataverse, the platform under Dynamics 365 and Power Apps. It is installed in your own Microsoft tenant: the archive is an Azure SQL database in your Azure subscription, in the region you choose. Kahil Consulting does not hold your data.
 
-It solves one problem: Dataverse storage costs money every month, and years of email history is usually the largest part of it. Deleting old emails loses history that staff and auditors still need. Storage Extractor lets you remove them from Dataverse and keep them.
+It solves one problem: Dataverse storage costs money every month, and years of email history is usually the largest part of it. Deleting old emails loses history that staff and auditors still need. Storage and Archive Manager lets you remove them from Dataverse and keep them.
 
 ## How it works
 
@@ -47,7 +47,7 @@ It solves one problem: Dataverse storage costs money every month, and years of e
 </div>
 </div>
 
-Deleting is off when Storage Extractor is installed. You can archive and view records for as long as you like before you turn deletes on. See [Safe deletes](safe-deletes.md).
+Deleting is off when Storage and Archive Manager is installed. You can archive and view records for as long as you like before you turn deletes on. See [Safe deletes](safe-deletes.md).
 
 ## What it does today
 

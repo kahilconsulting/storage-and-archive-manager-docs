@@ -1,6 +1,6 @@
 ---
 title: Security and your data
-description: Where Storage Extractor keeps your archive, who can read it, and how its services sign in.
+description: Where Storage and Archive Manager keeps your archive, who can read it, and how its services sign in.
 ---
 
 # Security and your data
@@ -22,7 +22,7 @@ Everything is in your tenant, in the Azure region you choose when you install. K
 
 People sign in to the app with their normal Microsoft account. There is no separate application, account or password.
 
-Storage Extractor adds four security roles to your Dataverse environment:
+Storage and Archive Manager adds four security roles to your Dataverse environment:
 
 | Role | Can |
 | --- | --- |
@@ -39,7 +39,7 @@ Reading an archived record is not logged per user in this release.
 
 ## How the services sign in
 
-Storage Extractor runs as Azure services in your subscription, each with its own identity:
+Storage and Archive Manager runs as Azure services in your subscription, each with its own identity:
 
 | Service | Signs in as | Can |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Storage Extractor runs as Azure services in your subscription, each with its own
 | Second copy | Its own Azure managed identity | Read emails and write the second copy. It has read-only access to Dataverse |
 | The app's archive connection | A dedicated account your IT team creates | Read the archive's read views only |
 
-Managed identities have no passwords. Storage Extractor needs no app registration, client secret or certificate, and stores no passwords. The archive service has no web address: it runs on timers and accepts no requests from outside.
+Managed identities have no passwords. Storage and Archive Manager needs no app registration, client secret or certificate, and stores no passwords. The archive service has no web address: it runs on timers and accepts no requests from outside.
 
 The archive service cannot read or change the second copy, so a fault in one cannot damage the other.
 

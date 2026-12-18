@@ -1,7 +1,7 @@
 [project]
-site_name = "Storage Extractor documentation"
+site_name = "Storage and Archive Manager documentation"
 site_url = "https://docs.kahilconsulting.com/"
-site_description = "Storage Extractor by Kahil Consulting moves old Dataverse records into your own Azure, keeps them readable in the app, and frees up Dataverse storage."
+site_description = "Storage and Archive Manager by Kahil Consulting moves old Dataverse records into your own Azure, keeps them readable in the app, and frees up Dataverse storage."
 site_author = "Kahil Consulting"
 copyright = "&copy; 2026 Kahil Consulting Pty Ltd. All rights reserved."
 
