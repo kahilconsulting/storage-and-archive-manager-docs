@@ -39,7 +39,7 @@ Once per environment, before the install:
 | Application Insights, Log Analytics and alert rules | Monitoring and email alerts |
 | Managed identities | How each service signs in, without passwords |
 
-**In your Dataverse environment**, one managed solution: the Storage and Archive Manager app, its security roles, the archived tables and the settings.
+**In your Dataverse environment**, one managed solution: the app, its four security roles, the archived tables and the settings.
 
 There are no plug-ins and no custom server-side code inside Dataverse.
 
