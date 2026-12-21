@@ -24,7 +24,9 @@ Once per environment, before the install:
 - a Microsoft Entra security group for the archive database's administrators;
 - a dedicated account for the app's archive connection, which can only read the archive (see [Security and your data](security.md#what-your-it-team-looks-after));
 - a mailbox for alerts;
-- four Azure resource providers registered on the subscription: Microsoft.Web, Microsoft.Sql, Microsoft.DataFactory and Microsoft.ContainerInstance (one click each).
+- eight Azure resource providers registered on the subscription (one click each).
+
+The full checklist for your IT team is in [Preparing for installation](install/preparing.md).
 
 ## What gets installed
 
@@ -62,7 +64,7 @@ Storage and Archive Manager runs on your Azure subscription, so you pay Azure di
 | Item | About, a month |
 | --- | --- |
 | Azure SQL database | AUD 230 to 610, depending on the tier |
-| Long-term database backups | AUD 50 |
+| Long-term database backups, if you keep them | AUD 50 |
 | Archive service, second copy and storage | A few dollars |
 | Logs and monitoring | AUD 0 to 25 |
 | **Total** | **About AUD 300 to 700** |

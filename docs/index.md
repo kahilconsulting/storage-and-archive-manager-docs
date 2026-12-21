@@ -103,4 +103,20 @@ Deleting is off when Storage and Archive Manager is installed. You can archive a
 <strong>Requirements</strong>
 <span class="kc-card__text">What you need, what gets installed, and what it costs to run.</span>
 </a>
+<a class="kc-card" href="user/">
+<strong>User guide</strong>
+<span class="kc-card__text">Find, read and bring back archived emails and records.</span>
+</a>
+<a class="kc-card" href="admin/">
+<strong>Administrator guide</strong>
+<span class="kc-card__text">Archive policies, runs, deletes, holds, restores and settings.</span>
+</a>
+<a class="kc-card" href="operations/">
+<strong>Operations guide</strong>
+<span class="kc-card__text">Alerts, pausing, failures, the database and environment copies.</span>
+</a>
+<a class="kc-card" href="install/">
+<strong>Installation and updates</strong>
+<span class="kc-card__text">What your IT team prepares, how updates work, and release notes.</span>
+</a>
 </div>

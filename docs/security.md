@@ -79,5 +79,25 @@ If that account is disabled or its password changes, archived lists stop loading
 
 By default the archive database is reachable on its public Azure endpoint, protected by Microsoft Entra sign-in, with "Allow Azure services" turned on so the app's connection can reach it. If your organisation needs private networking, talk to us before you install.
 
+## Logs and alerts
+
+- The service's logs go to Application Insights in your subscription, kept 90 days. They hold record IDs, counts and errors, never email content or full addresses.
+- Alerts go by email to the mailbox you choose: failures, delete switch changes, the service going quiet, a run stuck, the database filling up. See [Alerts and what to do](operations/alerts.md).
+- Changes to the delete switch in the app are kept in its audit history; changes in Azure, in the Azure activity log.
+
+## Backups
+
+Azure backs the archive database up automatically, with point-in-time restore over the last 7 days. Longer-term backups can be added by your IT team. Emails also have their independent second copy. See [The archive database](operations/database.md).
+
+## What Kahil Consulting can reach
+
+After installation, Kahil Consulting has no access of its own to your installation or your data:
+
+- the product sends nothing to Kahil Consulting, and has no connection back to us;
+- it needs no Kahil Consulting account, app registration or service in your tenant;
+- during an installation or an update, the setup step downloads the release's files from Kahil Consulting's release storage. Nothing is sent the other way.
+
+We reach your installation only through the access your IT team grants for an installation, an update or support, and only for as long as you grant it. See [Preparing for installation](install/preparing.md#access-for-the-installer).
+
 !!! note "Need more detail?"
     We provide a detailed security paper and answer security questionnaires on request. [Contact us](https://kahilconsulting.com/#contact).

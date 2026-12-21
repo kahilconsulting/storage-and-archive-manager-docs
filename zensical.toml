@@ -10,6 +10,38 @@ nav = [
   { "Security and your data" = "security.md" },
   { "Safe deletes" = "safe-deletes.md" },
   { "Requirements" = "requirements.md" },
+  { "Installation and updates" = [
+    "install/index.md",
+    { "Preparing for installation" = "install/preparing.md" },
+    { "Updates and releases" = "install/updates.md" },
+    { "Release notes" = "install/release-notes.md" },
+  ] },
+  { "User guide" = [
+    "user/index.md",
+    { "Find archived records" = "user/find-records.md" },
+    { "Read an archived email" = "user/read-an-email.md" },
+    { "A contact's emails and the Email Report" = "user/email-report.md" },
+    { "Bring a record back" = "user/restore.md" },
+  ] },
+  { "Administrator guide" = [
+    "admin/index.md",
+    { "Archive policies" = "admin/policies.md" },
+    { "Runs and their results" = "admin/runs.md" },
+    { "Turning deletes on" = "admin/deletes.md" },
+    { "Holds" = "admin/holds.md" },
+    { "Restores" = "admin/restores.md" },
+    { "Settings" = "admin/settings.md" },
+    { "The deletion register" = "admin/deletion-register.md" },
+    { "Archiving other tables" = "admin/other-tables.md" },
+  ] },
+  { "Operations guide" = [
+    "operations/index.md",
+    { "Alerts and what to do" = "operations/alerts.md" },
+    { "Pausing archiving and deletes" = "operations/pausing.md" },
+    { "Failed records and stuck runs" = "operations/failures.md" },
+    { "The archive database" = "operations/database.md" },
+    { "Environment copies and Dataverse restores" = "operations/environment-copies.md" },
+  ] },
 ]
 
 extra_css = ["stylesheets/kc.css"]
