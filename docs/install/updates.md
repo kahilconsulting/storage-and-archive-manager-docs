@@ -27,15 +27,17 @@ Database changes in a release only add to the archive: they never remove archive
 
 ## How an update is done
 
-1. **Before:** note the value of **Delete enabled in Azure** under **Administration > Settings**, and check that **Installation check** shows OK.
-2. **Azure:** the installer deploys the new release into the same resource group from the Azure portal, with the same values as before. The setup step applies the database changes and installs the new service. This takes about 20 minutes. The service restarts, and runs going at the time carry on afterwards.
+1. **Before:** check that **Installation check** under **Administration > Settings** shows OK, and note the value of **Delete enabled in Azure**.
+2. **Azure:** the installer deploys the new release into the same resource group from the Azure portal, with the same values as before. The boxes **Delete Enabled** and **Restore Enabled** stay on `keep`. The setup step applies the database changes and installs the new service. This takes about 20 minutes. The service restarts, and runs going at the time carry on afterwards.
 3. **Dataverse:** the installer imports the new version of the managed solution as an upgrade, in the Power Platform admin center or Power Apps.
 4. **After:** within 15 minutes, **Installation check** shows OK, and **Delete enabled in Azure** shows the value it had before.
 
 The app stays available during the update. Archived records can still be read; restores asked for during the Azure step are picked up when the service is back.
 
-!!! warning "The update form sets the Azure switches"
-    The update writes the Azure service's settings again from the form. **Delete enabled in Azure** on the form is false unless the installer gives the current value, so an update can turn deletes off, never on by mistake. The restore switch goes back to on. Give the form the values you want, and check them afterwards.
+!!! note "An update keeps the Azure switches"
+    On the update form, the boxes **Delete Enabled** (Delete enabled in Azure) and **Restore Enabled** are set to `keep`. At the start of the update, the installation reads the values the service runs with and writes them back unchanged. If it can't read them, the update stops before anything changes, and can be run again. Choose `true` or `false` only when your IT team means to change a switch. On a first installation, `keep` means deletes off and restores on.
+
+    This applies from release 0.9.1. Release 0.9.0's form had no `keep`: there, give the form the current values.
 
 ## If something goes wrong
 

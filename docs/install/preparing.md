@@ -128,7 +128,8 @@ If your policies don't allow Owner, assign **Contributor** plus **Role Based Acc
 | Archive service | Storage Blob Data Owner, Storage Queue Data Contributor, Storage Table Data Contributor | The service's storage account |
 | Archive service | A database role that writes archive copies and never deletes them | The archive database |
 | Second copy | Storage Blob Data Contributor | The second copy storage account |
-| Setup step | Website Contributor, SQL Server Contributor, Data Factory Contributor | The Function App, the SQL server and the Data Factory |
+| Setup step | Website Contributor | The resource group, to install the service and to read its two Azure switches before an update |
+| Setup step | SQL Server Contributor, Data Factory Contributor | The SQL server and the Data Factory |
 | Archive connection account | A database role that reads the archive's read views only | The archive database |
 
 **In Power Platform:**

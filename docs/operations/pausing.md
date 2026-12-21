@@ -34,5 +34,5 @@ In the Azure portal, open the archive Function App and select **Stop**. Nothing 
 
 Select **Start** to resume. Runs that were going carry on where they stopped.
 
-!!! warning "An update resets the Azure switches to what the form says"
-    Updating the installation writes the Function App's settings again from the update form. Give the form the current value of Delete enabled in Azure, as the app's Settings show it. See [Updates and releases](../install/updates.md).
+!!! note "Updates keep the switches"
+    An update leaves **Delete enabled in Azure** and the restore switch as they are, as long as the update form's **Delete Enabled** and **Restore Enabled** stay on `keep`. See [Updates and releases](../install/updates.md).
