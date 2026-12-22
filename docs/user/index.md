@@ -16,11 +16,11 @@ You need one of the product's security roles in your Dataverse environment. Your
 | Reader | Find, open and download archived records |
 | Restorer | Everything a Reader can, and bring an archived record back to Dataverse |
 
-Inside Dataverse, the app and its roles carry the product's technical name, **Storage Extractor**: the app is called Storage Extractor, and the roles are named **Storage Extractor - Reader**, **Storage Extractor - Restorer** and so on.
+The app is called **Storage and Archive Manager**. Its roles keep the product's technical name: **Storage Extractor - Reader**, **Storage Extractor - Restorer** and so on. Before release 0.9.2 the app itself was called Storage Extractor.
 
 ## Open the app
 
-1. Go to your organisation's Power Apps or Dynamics 365 home page and open the app **Storage Extractor**.
+1. Go to your organisation's Power Apps or Dynamics 365 home page and open the app **Storage and Archive Manager**.
 2. The menu on the left has three groups:
     - **Archived tables**: Archived Contacts, Archived Emails, and any other tables your organisation archives.
     - **Live records**: Contacts, Emails and the Email Report, the records still in Dataverse.
