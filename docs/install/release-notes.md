@@ -7,6 +7,12 @@ description: What changed in each release of Storage and Archive Manager.
 
 <p class="lead">What each release adds or changes, and anything you need to do when you update.</p>
 
+## 0.9.2, 22 December 2026
+
+- The app is now called **Storage and Archive Manager** (it was Storage Extractor). Its roles keep their names: **Storage Extractor - Reader**, **Storage Extractor - Admin** and so on.
+
+**Things to do:** none. Includes everything in 0.9.1: from 0.9.0, update straight to 0.9.2.
+
 ## 0.9.1, 22 December 2026
 
 A maintenance release.
