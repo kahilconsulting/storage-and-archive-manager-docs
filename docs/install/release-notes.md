@@ -7,6 +7,16 @@ description: What changed in each release of Storage and Archive Manager.
 
 <p class="lead">What each release adds or changes, and anything you need to do when you update.</p>
 
+## 0.9.1, 22 December 2026
+
+A maintenance release.
+
+- **Updates keep the Azure switches.** The update form's **Delete Enabled** and **Restore Enabled** boxes now offer `keep`, the default: the update reads the values the service runs with and writes them back unchanged. Before, an update set them from the form, which could turn deletes off and a paused restore switch back on.
+- No more error entries in the service's logs, every few minutes, where AttachmentExtractor isn't installed.
+- Clearer warnings when a setting row is missing: the installation check creates it within 15 minutes.
+
+**Things to do:** when updating from 0.9.0, leave **Delete Enabled** and **Restore Enabled** on `keep`. The setup identity's Website Contributor role now covers the resource group (it covered the Function App before); the update assigns it.
+
 ## 0.9.0, 15 December 2026
 
 The first packaged release, for test and pilot installations.
