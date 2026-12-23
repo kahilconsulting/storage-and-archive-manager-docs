@@ -21,7 +21,8 @@ A person can hold several roles. Access is per table: a role that opens an archi
 A Dataverse **System Administrator** is also needed to:
 
 - turn deletes on in the app (**Delete enabled in App**);
-- let the service archive a new table (**Allow archiving**) or restore one (**Allow restore**);
+- let the service archive and restore a new table (**Allow this table**);
+- allow test records in a test environment (**Test records allowed**);
 - delete a hold or a policy. Normally they are released or turned off instead.
 
 **Archive Service** and **Storage Extractor Second Copy** are the product's own service roles. Never give them to people.
@@ -37,7 +38,7 @@ Switch to **Administration** at the bottom of the app's menu:
 | Archive policies | What is archived, and when |
 | Archive runs | Every run, with its counts and problems |
 | Delete and restore register | Every record removed from Dataverse and every record restored |
-| Settings | The service's settings and the delete switches |
+| Settings | The service's settings, the delete switches and test records |
 | Holds | Records that must stay in Dataverse |
 | Restore requests | Every restore and its result |
 
@@ -51,3 +52,4 @@ Switch to **Administration** at the bottom of the app's menu:
 - [Settings](settings.md)
 - [The delete and restore register](register.md)
 - [Archiving another table](add-a-table.md)
+- [Test records](test-records.md)

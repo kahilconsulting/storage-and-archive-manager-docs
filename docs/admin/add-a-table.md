@@ -18,11 +18,13 @@ The policy's view decides two things:
 
 Every column is still archived, and shown on the **All fields** tab.
 
-## 2. Create the policy and allow archiving
+## 2. Create the policy and allow the table
 
 1. Create a policy on the table with that view; see [Archive policies](policies.md). It shows **Invalid** until the service can read the table.
-2. A **System Administrator** selects **Allow archiving** on the policy. Within a minute it shows **Valid**.
+2. A **System Administrator** selects **Allow this table** on the policy, once per table. Within a minute the policy shows **Valid**.
 3. Run a **Dry run**, then a **Test run** or **Run now**. Records are archived from now on.
+
+**Allow this table** lets the service read the table to archive it, and create and update its records to restore them (and to make [test records](test-records.md)). It also lets the service read and link to the tables the records' lookups point to. It never allows deleting. The rights go in a role of their own, **Archive Service - Allowed tables**, so the product's own roles stay as installed. To take the rights back, a System Administrator removes them from that role. The button shows only while the service is missing a right on the table.
 
 ## 3. Make it readable in the app
 
@@ -31,6 +33,4 @@ Every column is still archived, and shown on the **All fields** tab.
 
 If you add columns to the view later, select **Prepare SQL table** again. Columns are only ever added.
 
-## 4. Allow restores (optional)
-
-A System Administrator selects **Allow restore** on the policy; see [Restores](restores.md).
+Restores of the table need nothing more; see [Restores](restores.md).

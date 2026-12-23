@@ -31,7 +31,7 @@ Kahil Consulting needs no access to your data day to day.
 
 | Service | Signs in as | Can |
 | --- | --- | --- |
-| Archive service | Its own managed identity | Read the records it archives, write the archive, delete emails, restore records. It can't delete other tables, or anything in the archive |
+| Archive service | Its own managed identity | Read the records it archives, write the archive, delete emails, restore records, and make test records where they are allowed. It can't delete other tables, or anything in the archive. Its rights on tables beyond emails and contacts are given by a System Administrator with **Allow this table**, in a separate role |
 | Second copy | Its own managed identity | Read emails in Dataverse, write the second copy |
 | The app's archive connection | A dedicated account your IT team creates | Read the archive's read views only |
 

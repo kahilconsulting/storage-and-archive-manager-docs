@@ -1,6 +1,6 @@
 ---
 title: Restores
-description: Follow restore requests, allow restores for a table, and deal with a restore that fails.
+description: Follow restore requests, allow restores for a new table, and deal with a restore that fails.
 ---
 
 # Restores
@@ -15,7 +15,7 @@ The service checks the person's role when it picks the request up, and restores 
 
 ## Allow restores for a table
 
-Emails can be restored from the start. For any other table, contacts included, a **System Administrator** opens the table's policy and selects **Allow restore**, once. It lets the service create and update records of that table and link them to their lookups. It never allows deleting.
+Emails and contacts can be restored from the start. For any other table, a **System Administrator** opens the table's policy and selects **Allow this table**, once; it is the same click that lets the service archive the table (see [Archiving another table](add-a-table.md#2-create-the-policy-and-allow-the-table)). It lets the service create and update records of that table and link them to their lookups. It never allows deleting.
 
 Until then, a restore of that table is refused, and nothing is created.
 

@@ -7,6 +7,14 @@ description: What changed in each release of Storage and Archive Manager.
 
 <p class="lead">What each release adds or changes, and anything you need to do when you update.</p>
 
+## 0.9.3, 23 December 2026
+
+- **Test records** for test environments: **Create test records** on a policy makes up to 100 made-up records the policy selects, emails with and without attachments included, so a policy can be tried without real data. Off until a System Administrator sets the new setting **Test records allowed** to true. See [Test records](../admin/test-records.md).
+- **One button, Allow this table,** replaces **Allow archiving** and **Allow restore**. It puts the service's rights on the table in a role of its own, **Archive Service - Allowed tables**, and no longer changes the product's **Archive Service** role, so updates reach that role in full.
+- Contacts can be restored without allowing them first.
+
+**Things to do:** if a System Administrator selected **Allow archiving** or **Allow restore** before, select **Allow this table** on each of those policies after the update. If the button then warns that the Archive Service role has changes made in this environment, remove them as it says (**Solutions > Default Solution > Security roles > Archive Service > Solution layers > Remove active customizations**). Includes everything in 0.9.1 and 0.9.2.
+
 ## 0.9.2, 22 December 2026
 
 - The app is now called **Storage and Archive Manager** (it was Storage Extractor). Its roles keep their names: **Storage Extractor - Reader**, **Storage Extractor - Admin** and so on.

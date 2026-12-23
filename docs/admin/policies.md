@@ -30,6 +30,7 @@ Emails and contacts can be archived straight away. Another table needs a one-tim
 | Days, Start time | When scheduled runs start, in the Time zone setting. Runs start within 15 minutes of it |
 | Max records per run | 1 to 1,000,000; empty means 50,000. The next run carries on where this one stopped |
 | Test run size | How many records a Test run archives; empty means 100 |
+| Test records to create | How many records **Create test records** makes, 1 to 100; empty means 10 |
 | Enabled | Scheduled runs happen only while Yes. Run now works either way |
 | Delete from Dataverse | Emails only: remove each email once its archived copy is checked. A deleting policy must include parties and attachments. See [Turning deletes on](deletes.md) |
 
@@ -40,9 +41,9 @@ Emails and contacts can be archived straight away. Another table needs a one-tim
 | Dry run | Works out what the policy would do, without archiving. See [Runs](runs.md) |
 | Test run | Archives the first few records (Test run size). Never deletes |
 | Run now | Starts an archive run |
-| Allow archiving | System Administrator: lets the service read a new table |
-| Allow restore | System Administrator: lets the service restore records of this table (emails don't need it) |
+| Allow this table | System Administrator: lets the service archive and restore a new table; see [Archiving another table](add-a-table.md) |
 | Prepare SQL table | Builds the archive's table for a new table; see [Archiving another table](add-a-table.md) |
+| Create test records | Test environments only: makes made-up records the policy selects; see [Test records](test-records.md) |
 
 The service picks up each request within a minute. The **Runs** tab shows the result and every run of the policy.
 

@@ -19,6 +19,7 @@ The service uses a change within 5 minutes. Open a row for its full description.
 | Largest file archived (MB) | 128 | A record with a larger file is skipped and stays in Dataverse (1 to 128) |
 | Batch size | 200 | Advanced: records per step of a run (1 to 1000). Smaller is gentler on Dataverse |
 | Parallelism | 4 | Advanced: records archived at the same time (1 to 16) |
+| Test records allowed | false | Test environments only: shows **Create test records** on policies. Counts only when a System Administrator set it. See [Test records](test-records.md) |
 
 ## Settings the service reports
 
