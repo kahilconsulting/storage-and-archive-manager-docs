@@ -1,57 +1,43 @@
 ---
 title: Safe deletes
-description: The six checks every email passes before Storage and Archive Manager removes it from Dataverse, plus holds and the deletion register.
+description: The six safeguards a record passes before Storage and Archive Manager removes it from Dataverse.
 ---
 
 # Safe deletes
 
-<p class="lead">Storage and Archive Manager removes an email from Dataverse only when six checks all say yes. If any one says no, the email stays where it is, and its archived copy stays too.</p>
+<p class="lead">A record leaves Dataverse only when six safeguards all say yes. If any says no, it stays, and its archived copy stays too.</p>
 
-Deletes are off when Storage and Archive Manager is installed. In this release it deletes **emails only**, together with their recipients, attachments and notes. Records of other tables can be archived and viewed, but they stay in Dataverse.
+In this release only **emails** are removed, with their recipients, attachments and notes. Other records are archived and stay in Dataverse. Deletes are off after installation.
 
-## The six checks
+## The six safeguards
 
 <ol class="kc-checks" markdown>
-<li markdown>**The rule allows it.** Each archive rule has its own "Delete from Dataverse" option. A rule without it only archives.</li>
-<li markdown>**A System Administrator turned deletes on in the app.** The switch counts only when a System Administrator last changed it. The service reads it again at least every 30 seconds while it deletes, so turning it off stops deletes within 30 seconds.</li>
-<li markdown>**Your IT team turned deletes on in Azure.** A second switch, on the service in your Azure subscription, must also be on. Without it, nothing is deleted, whatever the app says. Admins can see its state in the app's settings, but they can't change it there.</li>
-<li markdown>**A test run passed since the rule last changed.** The rule's latest test run must have succeeded after the rule, or the view it uses, last changed. Change the rule and deletes wait for a new test run.</li>
-<li markdown>**SharePoint files are safe.** If AttachmentExtractor is set to delete a SharePoint file when its email is deleted, nothing is deleted. If the service can't tell, nothing is deleted either.</li>
-<li markdown>**Each email is checked again just before it goes.** It must be unchanged since it was archived, not a draft or waiting to be sent, and not needed by other live records. The service reads the live email in full and compares it with the copy it reads back from the archive: every column, every recipient, every attachment and every note. Any difference and the email stays.</li>
+<li markdown>**The policy allows it.** Its **Delete from Dataverse** option is on.</li>
+<li markdown>**Deletes are on in the app.** A System Administrator set **Delete enabled in App** to true. A change by anyone else doesn't count. Turning it off stops deletes within 30 seconds.</li>
+<li markdown>**Deletes are on in Azure.** Your IT team turned on the second switch, on the Azure service. The app shows it but can't change it.</li>
+<li markdown>**A dry run passed since the policy last changed.** Change the policy or its view, and deletes wait for a new successful dry run.</li>
+<li markdown>**SharePoint files are safe.** If AttachmentExtractor would delete SharePoint files with their email, or the service can't tell, nothing is deleted.</li>
+<li markdown>**Each record is checked just before it goes.** It must be unchanged since it was archived, not on hold and not needed by other live records. It must also match its archived copy exactly: every column, recipient, attachment and note.</li>
 </ol>
 
-Checks 1 to 5 are made when a run starts. Check 6 is made for every email, right before it is deleted.
+Safeguards 1 to 5 are checked when a run starts. Safeguard 6 is checked for every record.
 
-## Holds
+## Archived but kept
 
-Admins and Records Admins can put a contact, or any other record, on hold in the app. An email that is held, or whose regarding record or any recipient is held, is archived but never deleted. A test run lists the held emails it found.
+These records are archived but stay in Dataverse, so nothing is lost:
 
-If the service can't read the holds, or a hold points to a record that no longer exists, nothing in that batch is deleted.
+- records on hold (see [Holds](admin/holds.md));
+- records that changed after they were archived;
+- records whose archived copy doesn't match;
+- records with a column the archive can't store exactly.
 
-Holds are released, never deleted, so you can always see what was held and when.
+A dry run lists them, with the reason, before anything is deleted.
 
-## Emails that are archived but kept
+## After a delete
 
-Some emails are archived, but not deleted, so that nothing is lost:
-
-- emails on hold;
-- emails with a column the archive can't store exactly as Dataverse holds it;
-- emails that changed after they were archived;
-- emails whose archived copy doesn't match the live email.
-
-A test run lists these exceptions, with the reason, so you can see them before anything is deleted.
-
-## The deletion register
-
-Every deleted email and every restored record gets one line in the deletion register: the record's ID, the date, the rule and run, and the fingerprint of its archived copy. It holds no names or email addresses.
-
-The register is append-only: the database itself refuses any change to a line or its removal. Admins read it in the app (Administration > Deletion register).
-
-## Bringing an email back
-
-Archived emails stay in the archive after they are deleted from Dataverse. A Restorer or Admin can bring one back from its form. It returns with its recipients, attachments and notes, and it is never sent.
-
-If the archive itself could not return an email, Kahil Consulting can restore it from the second copy in your Azure storage.
+- The record stays in the archive and can be [restored](user/restore.md).
+- Each delete gets a line in the [delete and restore register](admin/register.md).
+- Emails also have the [second copy](technical/second-copy.md).
 
 !!! tip "Our recommended order"
-    Archive first and let your staff use the archive for a while. Then run a test run of the deleting rule, check its exceptions, and turn both delete switches on for a first small batch.
+    Archive first and let staff use the archive for a while. Then dry-run the deleting policy, check its exceptions, and turn deletes on for a small first batch. See [Turning deletes on](admin/deletes.md).

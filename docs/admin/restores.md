@@ -1,52 +1,34 @@
 ---
 title: Restores
-description: Follow restore requests, allow restores for tables other than email, and deal with a restore that fails.
+description: Follow restore requests, allow restores for a table, and deal with a restore that fails.
 ---
 
 # Restores
 
-<p class="lead">Restorers bring archived records back themselves, one at a time; see [Bring a record back](../user/restore.md). Administrators follow the requests, allow restores for new tables and sort out the rare failure.</p>
+<p class="lead">Restorers bring records back themselves; see <a href="../../user/restore/">Bring a record back</a>. Administrators follow the requests, allow restores per table and sort out the rare failure.</p>
 
 ## Restore requests
 
-Every restore is a request under **Administration > Restore requests**. Restorers see their own; Admins see everyone's.
+Every restore is a request under **Administration > Restore requests**. Restorers see their own; Admins see all. Each shows the record, its **Status** (ending **Restored** or **Failed**), the **Result** in plain words, and the number of attempts.
 
-| Field | Meaning |
-| --- | --- |
-| Name, Archived table, Record ID | What was asked for |
-| Status | The request's progress, ending **Restored** or **Failed** |
-| Result | What happened, in plain words: "Restored exactly as archived.", what had to change, or why it failed |
-| Restored on | When the record came back |
-| Attempts | How many times the service tried |
-
-The request is the record of who restored what. Each completed restore is also written to the [deletion register](deletion-register.md).
-
-The service checks the person's role again when it picks up the request, and restores as that person. A request from someone without the Restorer or Admin role is refused.
+The service checks the person's role when it picks the request up, and restores as them.
 
 ## Allow restores for a table
 
-Emails can be restored after installation. For any other table, contacts included, a **System Administrator** does this once:
+Emails can be restored from the start. For any other table, contacts included, a **System Administrator** opens the table's policy and selects **Allow restore**, once. It lets the service create and update records of that table and link them to their lookups. It never allows deleting.
 
-1. Open the table's archive policy.
-2. Select **Allow restore**. The dialog lists what it lets the service do: create and change records of that table, and read and link to the tables its lookups point to. It never allows deleting.
-3. Confirm.
-
-Until then, a restore of that table is refused with "Restoring ... records isn't allowed yet", and nothing is created.
+Until then, a restore of that table is refused, and nothing is created.
 
 ## When a restore doesn't finish
 
-An email is marked Restored only after the service has checked that its status, every attachment, every note and its recipients are all back. If something is missing, the request shows **Incomplete** and the service tries again, up to three attempts. After the third, it shows **Failed** and sends an alert.
+A record is marked **Restored** only after the service checks that everything came back: for an email, its status, every attachment, every note and its recipients. If something is missing, the request shows **Incomplete** and is retried, up to three times. Then it shows **Failed** and sends an alert.
 
-The Result says what didn't match. The usual causes:
+The usual causes:
 
-- an attachment larger than the environment's maximum file size: raise it in the Power Platform admin center, under the environment's email settings;
-- a plug-in or flow in your environment that refused the new record;
+- a file larger than the environment's maximum file size (raise it in the Power Platform admin center);
+- a plug-in or flow that refused the new record;
 - a permission the service is missing.
 
-Fix the cause, then select **Restore** on the archived record again. The new request finishes the same email: it adds only what is missing and never creates it twice.
+Fix the cause and select **Restore** again. The new request adds only what is missing and never creates the record twice.
 
-A record of another table that failed part way stays in Dataverse as far as it got, for example without its notes. Asking again finishes it.
-
-## Pausing restores
-
-Your IT team can pause all restores with the restore switch on the Azure service (`RESTORE_ENABLED`). While it is off, every request is refused at once with "Restores are paused", and nothing is queued.
+To pause all restores, see [Pausing archiving and deletes](../operations/pausing.md#pause-restores).

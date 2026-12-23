@@ -8,7 +8,7 @@ description: What Storage and Archive Manager does, how it works, and what is in
 
 # Free up your Dataverse storage. <span class="kc-gradient">Keep every record.</span>
 
-Storage and Archive Manager moves old emails and records out of Dataverse into an archive in your own Azure, keeps them readable in your app, and brings any record back when you need it.
+Storage and Archive Manager moves old Dataverse records into an archive in your own Azure, keeps them readable in your app, and brings any record back when you need it.
 
 <div class="kc-cta">
 <a class="kc-btn" href="https://kahilconsulting.com/#contact">Book a free Storage Check</a>
@@ -18,22 +18,22 @@ Storage and Archive Manager moves old emails and records out of Dataverse into a
 
 ## What it is
 
-Storage and Archive Manager is a Kahil Consulting product for Microsoft Dataverse, the platform under Dynamics 365 and Power Apps. It is installed in your own Microsoft tenant: the archive is an Azure SQL database in your Azure subscription, in the region you choose. Kahil Consulting does not hold your data.
+A Kahil Consulting product for Microsoft Dataverse, the platform under Dynamics 365 and Power Apps. It runs in your own Microsoft tenant: the archive is an Azure SQL database in your Azure subscription, in the region you choose. Kahil Consulting does not hold your data.
 
-It solves one problem: Dataverse storage costs money every month, and years of email history is usually the largest part of it. Deleting old emails loses history that staff and auditors still need. Storage and Archive Manager lets you remove them from Dataverse and keep them.
+It archives records of any table. Email is usually the largest, so it gets extra support: recipients, attachments, a message viewer, and removal from Dataverse once the archived copy is checked.
 
 ## How it works
 
 <div class="kc-cards" markdown>
 <div class="kc-card s1" markdown>
 <span class="kc-card__key">1. Choose</span>
-<strong>Set a rule</strong>
-<span class="kc-card__text">An administrator picks a table and a view, a schedule and a limit per run. A test run shows what would move, before anything does.</span>
+<strong>Set a policy</strong>
+<span class="kc-card__text">Pick a table, one of its views and a schedule. A dry run shows what would be archived, before anything is.</span>
 </div>
 <div class="kc-card s2" markdown>
 <span class="kc-card__key">2. Copy</span>
 <strong>Archive to your Azure</strong>
-<span class="kc-card__text">Each record goes to the archive in full, with its attachments, recipients and notes.</span>
+<span class="kc-card__text">Each record is copied in full: every column, its notes and its files.</span>
 </div>
 <div class="kc-card s3" markdown>
 <span class="kc-card__key">3. Check</span>
@@ -41,82 +41,69 @@ It solves one problem: Dataverse storage costs money every month, and years of e
 <span class="kc-card__text">Before an email leaves Dataverse, its archived copy is read back and compared with the live email.</span>
 </div>
 <div class="kc-card s4" markdown>
-<span class="kc-card__key">4. Free up</span>
-<strong>Space comes back</strong>
-<span class="kc-card__text">Archived emails are removed from Dataverse. Staff still find them in the app, read-only.</span>
+<span class="kc-card__key">4. Keep using</span>
+<strong>Read and restore</strong>
+<span class="kc-card__text">Archived records stay in the app, read-only. Any record can be restored.</span>
 </div>
 </div>
 
-Deleting is off when Storage and Archive Manager is installed. You can archive and view records for as long as you like before you turn deletes on. See [Safe deletes](safe-deletes.md).
+## What it does
 
-## What it does today
+| | Any table | Emails, in addition |
+| --- | --- | --- |
+| **Archive** | Every column, notes and note files, on a schedule or on request | Recipients, attachments and the message |
+| **Read in the app** | Lists to filter and sort, a read-only form, every column on **All fields** | Message viewer, recipients, attachments, a contact's emails, the Email Report |
+| **Restore** | One record at a time, with its notes | With recipients and attachments. Never sent again |
+| **Remove from Dataverse** | Not in this release | Yes, behind [six safeguards](safe-deletes.md) |
+| **Second copy** | Not in this release | Yes, in your Azure storage |
 
-**Archive**
+Also included:
 
-- Archives emails with their recipients, attachments and notes, on a schedule (daily or weekly) or on request.
-- Archives contacts, and records of other tables after a one-time set-up step by an administrator.
-- Rules decide what is archived: a table, one of its views, a schedule and a limit per run. A test run (dry run) shows what a rule would do and lists anything it would skip, and why.
+- **Holds** keep records in Dataverse for a legal matter or an access request.
+- **The delete and restore register** lists every record removed from Dataverse and every record restored. Nobody can change it.
+- **Alerts** by email when something fails, a run stalls, the service goes quiet or the database fills up.
+- **SharePoint files** moved by AttachmentExtractor keep working: the archive keeps the link.
+- **Dataverse long-term retention:** records you already keep there stay viewable in the app.
 
-**Free up space**
+Deletes are off after installation. You can archive and use the archive for as long as you like before turning them on.
 
-- Deletes archived **emails** from Dataverse, with their recipients, attachments and notes, once their archived copy is checked. Other tables are archived but not deleted in this release.
-- Holds: put a contact or a record on hold, and its emails are archived but never deleted.
-- A deletion register lists every email deleted and every record restored. Nobody can change or remove its lines.
+## What it saves
 
-**Keep records readable**
-
-- Archived records appear in the app as lists you can filter, sort and search, and open read-only, with attachments.
-- Each contact shows its archived emails on its own tab.
-- The Email report lists a contact's live and archived emails together, with their attachments, and prints or saves as PDF.
-- Records you already keep in Dataverse long-term retention stay viewable in the app.
-
-**Bring records back**
-
-- Restore any archived record, one at a time, from its form. An email comes back with its recipients, attachments and notes. Restoring never sends an email.
-
-**Run safely**
-
-- A second, independent copy of your emails is kept in Azure storage, made by a separate service with read-only access to Dataverse.
-- Email alerts when something fails, when a run stops making progress, when the service goes quiet, and when the archive database is filling up.
-- Attachments that a tool such as AttachmentExtractor has moved to SharePoint keep working: the archive keeps the SharePoint link.
+Archiving frees **Dataverse database capacity**, the most expensive kind. Archived files (attachments and note files) stay in Dataverse **file capacity**, in the product's own table, so file capacity doesn't change.
 
 ## Not in this release
 
-- Deleting records other than emails (they can be archived and viewed).
-- Retention schedules and disposal (permanently removing records at the end of their retention period).
+- Removing records other than emails from Dataverse.
+- Retention schedules, and disposal at the end of a retention period.
 - Restoring many records at once.
-- Searching inside the text of archived emails.
-- Limiting who sees which archived records within a table, by owner or business unit. Access is by table.
+- Searching inside the text of archived records. Lists are searched and filtered by their columns.
+- Access by owner or business unit within an archived table. Access is per table.
 
 ## Where to next
 
 <div class="kc-cards" markdown>
 <a class="kc-card" href="security/">
 <strong>Security and your data</strong>
-<span class="kc-card__text">Where the archive lives, who can see it, and how the service signs in.</span>
-</a>
-<a class="kc-card" href="safe-deletes/">
-<strong>Safe deletes</strong>
-<span class="kc-card__text">The six checks every email passes before it leaves Dataverse.</span>
+<span class="kc-card__text">Where the archive lives and who can see it.</span>
 </a>
 <a class="kc-card" href="requirements/">
 <strong>Requirements</strong>
-<span class="kc-card__text">What you need, what gets installed, and what it costs to run.</span>
+<span class="kc-card__text">What you need, what gets installed, what it costs.</span>
+</a>
+<a class="kc-card" href="technical/">
+<strong>How it works</strong>
+<span class="kc-card__text">Virtual tables, the archive database and the second copy.</span>
 </a>
 <a class="kc-card" href="user/">
 <strong>User guide</strong>
-<span class="kc-card__text">Find, read and bring back archived emails and records.</span>
+<span class="kc-card__text">Find, read and restore archived records.</span>
 </a>
 <a class="kc-card" href="admin/">
 <strong>Administrator guide</strong>
-<span class="kc-card__text">Archive policies, runs, deletes, holds, restores and settings.</span>
+<span class="kc-card__text">Policies, runs, deletes, holds and settings.</span>
 </a>
 <a class="kc-card" href="operations/">
 <strong>Operations guide</strong>
-<span class="kc-card__text">Alerts, pausing, failures, the database and environment copies.</span>
-</a>
-<a class="kc-card" href="install/">
-<strong>Installation and updates</strong>
-<span class="kc-card__text">What your IT team prepares, how updates work, and release notes.</span>
+<span class="kc-card__text">Alerts, pausing, failures and backups.</span>
 </a>
 </div>
