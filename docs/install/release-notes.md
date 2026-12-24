@@ -7,6 +7,13 @@ description: What changed in each release of Storage and Archive Manager.
 
 <p class="lead">What each release adds or changes, and anything you need to do when you update.</p>
 
+## 0.9.5, 25 December 2026
+
+- **The second copy costs less to run**, by about half. It checks for work once an hour instead of every 30 minutes, uses Azure's Hot storage tier, and stops its servers as soon as each part of the work is done.
+- The copy can start up to an hour after its window opens. Leave at least an hour between start and end.
+
+**Things to do:** none from 0.9.4. From an earlier release, follow the steps under 0.9.4. Includes everything in 0.9.1 to 0.9.4.
+
 ## 0.9.4, 24 December 2026
 
 - **The second copy holds any table.** Choose its tables under **Administration > Second copy**, with an age and an optional earliest date for each. It now runs each night, inside a time window you set, instead of once a month, and keeps one file per record. See [Choosing what the second copy holds](../admin/second-copy.md).

@@ -49,7 +49,8 @@ You pay Azure directly. Estimate at Microsoft list prices in Australia East, for
 | --- | --- |
 | Azure SQL database | AUD 230 to 610, by tier |
 | Long-term database backups, if kept | AUD 50 |
-| Archive service, second copy, storage | A few dollars |
+| Archive service and storage | A few dollars |
+| Second copy | AUD 25 to 50, for one table and up to 1 million new emails a year |
 | Logs and monitoring | AUD 0 to 25 |
 | **Total** | **About AUD 300 to 700** |
 

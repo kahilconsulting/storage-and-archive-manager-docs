@@ -13,6 +13,8 @@ For how it works and what the files look like, see [The second copy](../technica
 
 In **Administration > Settings**, set **Second copy window start** and **Second copy window end**, for example `20:00` and `06:00`. They follow the **Time zone** setting. The same time twice allows copying all day.
 
+The second copy checks the time once an hour, so it can start up to an hour after the window opens. Leave at least an hour between start and end.
+
 When the window ends, the work in progress finishes, which can take up to an hour. The rest continues the next night.
 
 ## Turn on the copy of emails
@@ -42,7 +44,7 @@ To stop copying a table, set **Enabled** to No or deactivate the row. Files alre
 | **OK** | Everything due is copied |
 | **OK: stopped at the window's end** | A large copy, part done. It continues the next night |
 | **Failed: The second copy can't read this table** | A System Administrator selects **Allow this table** on the row |
-| **Failed**, with another message | Other tables were still copied. It tries again within 30 minutes, inside the window. If it keeps failing, contact support |
+| **Failed**, with another message | Other tables were still copied. It tries again within an hour, inside the window. If it keeps failing, contact support |
 | **Unknown time zone** | Correct **Time zone** in Settings. Nothing is copied until then |
 
 A failure also sends an alert email.
