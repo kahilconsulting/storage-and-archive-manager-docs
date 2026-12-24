@@ -19,6 +19,8 @@ The service uses a change within 5 minutes. Open a row for its full description.
 | Largest file archived (MB) | 128 | A record with a larger file is skipped and stays in Dataverse (1 to 128) |
 | Batch size | 200 | Advanced: records per step of a run (1 to 1000). Smaller is gentler on Dataverse |
 | Parallelism | 4 | Advanced: records archived at the same time (1 to 16) |
+| Second copy window start | 20:00 | When the [second copy](second-copy.md) may start each night, in the Time zone setting |
+| Second copy window end | 06:00 | When it starts no new work. Work in progress finishes, which can take up to an hour |
 | Test records allowed | false | Test environments only: shows **Create test records** on policies. Counts only when a System Administrator set it. See [Test records](test-records.md) |
 
 ## Settings the service reports
@@ -34,6 +36,6 @@ Read-only. The service writes them at least every 15 minutes, and puts the real 
 
 ## Installation check
 
-Every 15 minutes the service checks that it can reach an up-to-date archive database, that the app reads this installation's archive, that it has the permissions it needs, and that the second copy's service user and the archive connection are set up. **Reported from** lists every problem found.
+Every 15 minutes the service checks that it can reach an up-to-date archive database, that the app reads this installation's archive, that it has the permissions it needs, and that the second copy's service user and the archive connection are set up. It also says when the second copy of emails is turned off. **Reported from** lists every problem found.
 
 **Connect the app to this archive:** if the check says the app's archived tables don't read this installation's archive, the archive connection's owner opens the **Installation check** row and selects this button, once. Dataverse lets only the owner change the connection; anyone else is told who the owner is.

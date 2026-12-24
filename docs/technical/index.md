@@ -15,7 +15,7 @@ description: The parts of Storage and Archive Manager and what happens to a reco
 | Archive service | Azure Functions | Runs policies, writes the archive, deletes emails, restores records. Runs on timers, accepts no requests |
 | Archive database | Azure SQL | The archived records. See [The archive database](database.md) |
 | Archived files | Dataverse, table `kc_archivedfile` | The content of archived attachments and note files, written once |
-| Second copy | Azure Data Factory and Azure storage | An independent copy of emails. See [The second copy](second-copy.md) |
+| Second copy | Azure Data Factory and Azure storage | An independent copy of the tables you choose. See [The second copy](second-copy.md) |
 
 ## The life of a record
 
@@ -31,4 +31,4 @@ A record that is restored and later archived again gets a new version. Earlier v
 
 - [Reading the archive in the app](virtual-tables.md): Microsoft's virtual tables and the account they need.
 - [The archive database](database.md): its tables and how long text is stored in parts.
-- [The second copy](second-copy.md): how emails are copied to Azure storage, and what it would take to add tables.
+- [The second copy](second-copy.md): how records are copied to Azure storage each night, and how they come back.

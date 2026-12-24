@@ -37,7 +37,7 @@ A dry run lists them, with the reason, before anything is deleted.
 
 - The record stays in the archive and can be [restored](user/restore.md).
 - Each delete gets a line in the [delete and restore register](admin/register.md).
-- Emails also have the [second copy](technical/second-copy.md).
+- Emails can also have the [second copy](technical/second-copy.md), once an Admin turns it on. Deletes don't wait for it.
 
 !!! tip "Our recommended order"
     Archive first and let staff use the archive for a while. Then dry-run the deleting policy, check its exceptions, and turn deletes on for a small first batch. See [Turning deletes on](admin/deletes.md).

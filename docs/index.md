@@ -55,7 +55,7 @@ It archives records of any table. Email is usually the largest, so it gets extra
 | **Read in the app** | Lists to filter and sort, a read-only form, every column on **All fields** | Message viewer, recipients, attachments, a contact's emails, the Email Report |
 | **Restore** | One record at a time, with its notes | With recipients and attachments. Never sent again |
 | **Remove from Dataverse** | Not in this release | Yes, behind [six safeguards](safe-deletes.md) |
-| **Second copy** | Not in this release | Yes, in your Azure storage |
+| **Second copy** | Records and their notes, in your Azure storage, for the tables you choose | With recipients and attachments |
 
 Also included:
 

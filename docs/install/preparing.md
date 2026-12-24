@@ -92,7 +92,7 @@ If Owner isn't allowed, assign **Contributor** plus **Role Based Access Control 
 | Function App, Flex Consumption | The archive service. Accepts no web requests |
 | Azure SQL server and serverless database | The archive. Entra sign-in only |
 | Storage account (service) | The service's internal state. Shared key off |
-| Storage account (second copy) and Data Factory | The [second copy](../technical/second-copy.md) of emails. Shared key off |
+| Storage account (second copy) and Data Factory | The [second copy](../technical/second-copy.md). Shared key off |
 | Application Insights and Log Analytics | Logs, kept 90 days |
 | Alert rules, action group, workbook | Email alerts and a status view |
 | Three managed identities | The archive service, the second copy, the setup step |

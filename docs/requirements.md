@@ -22,7 +22,7 @@ description: What you need before installing Storage and Archive Manager, what i
 | --- | --- |
 | Azure Functions app | The archive service: runs policies, archives, deletes, restores |
 | Azure SQL database | The archive |
-| Azure Data Factory and a storage account | The second copy of emails |
+| Azure Data Factory and a storage account | The second copy of the tables you choose |
 | Storage account | The service's working storage |
 | Application Insights, Log Analytics, alert rules | Logs and email alerts |
 | Managed identities | How each service signs in, without passwords |

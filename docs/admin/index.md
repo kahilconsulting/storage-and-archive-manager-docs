@@ -52,4 +52,5 @@ Switch to **Administration** at the bottom of the app's menu:
 - [Settings](settings.md)
 - [The delete and restore register](register.md)
 - [Archiving another table](add-a-table.md)
+- [Choosing what the second copy holds](second-copy.md)
 - [Test records](test-records.md)

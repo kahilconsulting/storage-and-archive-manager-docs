@@ -39,6 +39,7 @@ nav = [
     { "Settings" = "admin/settings.md" },
     { "The delete and restore register" = "admin/register.md" },
     { "Archiving another table" = "admin/add-a-table.md" },
+    { "Choosing what the second copy holds" = "admin/second-copy.md" },
     { "Test records" = "admin/test-records.md" },
   ] },
   { "Operations guide" = [

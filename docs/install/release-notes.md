@@ -7,6 +7,13 @@ description: What changed in each release of Storage and Archive Manager.
 
 <p class="lead">What each release adds or changes, and anything you need to do when you update.</p>
 
+## 0.9.4, 24 December 2026
+
+- **The second copy holds any table.** Choose its tables under **Administration > Second copy**, with an age and an optional earliest date for each. It now runs each night, inside a time window you set, instead of once a month, and keeps one file per record. See [Choosing what the second copy holds](../admin/second-copy.md).
+- **Fixed:** restoring an email with a file AttachmentExtractor had moved to SharePoint could be reported as **Incomplete**, then **Failed**, although the email came back whole.
+
+**Things to do:** after the update the second copy is off until you turn it on. Open **Administration > Second copy > Email**, set the age, set **Enabled** to Yes, and check the window in **Settings**. The first run copies all the emails you chose again, in the new layout. Files from earlier releases (`data` and `runs` in the container `copy`) are no longer used: keep them until the first copy has finished, then they can be deleted. Includes everything in 0.9.1 to 0.9.3.
+
 ## 0.9.3, 23 December 2026
 
 - **Test records** for test environments: **Create test records** on a policy makes up to 100 made-up records the policy selects, emails with and without attachments included, so a policy can be tried without real data. Off until a System Administrator sets the new setting **Test records allowed** to true. See [Test records](../admin/test-records.md).
