@@ -17,14 +17,16 @@ Everything: the archive, the register, the second copy, policies, settings, hold
 
 ## How an update is done
 
-1. **Before:** **Installation check** shows OK. Note **Delete enabled in Azure**.
-2. **Azure:** deploy the new release into the same resource group, with the same values. Leave **Delete Enabled** and **Restore Enabled** on `keep`. About 20 minutes. Runs going at the time carry on afterwards.
+1. **Before:** **Installation check** shows OK, and no archive run is active. Note **Delete enabled in Azure**.
+2. **Azure:** deploy the new release into the same resource group, with the same values, **Database Type** included. Leave **Delete Enabled** and **Restore Enabled** on `keep`. About 20 minutes. Runs going at the time carry on afterwards.
 3. **Dataverse:** import the new managed solution as an upgrade.
 4. **After:** within 15 minutes, **Installation check** shows OK and **Delete enabled in Azure** is unchanged.
 
 The app stays available. Restores asked for during the Azure step are picked up when the service is back.
 
 `keep` reads the switches' current values and writes them back. If it can't read them, the update stops before changing anything. Choose `true` or `false` only to change a switch on purpose. (Release 0.9.0's form had no `keep`: give it the current values.)
+
+**Database Type** has no `keep`: give the same answer as before. Another answer changes the database's speed and cost, never the archive. To change it on purpose, deploy again with the other answer when no archive run is active. If your IT team raised the number of vCores in the portal, enter it in **Sql Max Vcores** too, or the update sets it back to 2.
 
 ## If something goes wrong
 

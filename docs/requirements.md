@@ -54,7 +54,7 @@ You pay Azure directly. Estimate at Microsoft list prices in Australia East, for
 | Logs and monitoring | AUD 0 to 25 |
 | **Total** | **About AUD 300 to 700** |
 
-A test environment costs about AUD 100 to 150 a month. A Storage Check estimates your own figures.
+These figures are for the `production` database type, which is always on. A test environment, with the `test` type, costs about AUD 100 to 150 a month. A Storage Check estimates your own figures.
 
 For what this release doesn't do, see [Not in this release](index.md#not-in-this-release).
 

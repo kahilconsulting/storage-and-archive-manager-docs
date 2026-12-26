@@ -26,7 +26,7 @@ Rarely needed. **Contact Kahil Consulting first:** a restore to an earlier time 
 1. **Stop** the archive Function App.
 2. **Restore a copy** in the Azure portal (the database > **Restore**), to a point in time, under a new name.
 3. **Swap the names:** rename the current database, then give the copy the original name. A member of the SQL administrator group does this with T-SQL or PowerShell.
-4. **Start** the Function App. Within 15 minutes, **Installation check** shows OK.
+4. **Start** the Function App. Then open **Installation check** under Settings and select **Check now**: it shows OK within a minute or two.
 5. **Recover what was lost:** emails deleted from Dataverse after the restore point are no longer in the archive. Kahil Consulting finds them in the logs and restores them from the [second copy](../technical/second-copy.md).
 
 Keep the old database until you are sure, then delete it.

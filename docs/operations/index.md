@@ -19,7 +19,7 @@ description: "For the IT or support team that looks after the installation: heal
 
 ## Weekly health check
 
-1. **Installation check** under Settings shows **OK**, reported in the last 30 minutes.
+1. Under **Settings**, open **Installation check** and select **Check now**. It shows **OK** within a minute or two.
 2. Recent runs under **Archive runs** ended **Succeeded**. Look into any other status.
 3. The Azure workbook **Storage Extractor operations** shows runs, throughput and errors over time.
 4. No unhandled alert emails.

@@ -25,7 +25,7 @@ The service uses a change within 5 minutes. Open a row for its full description.
 
 ## Settings the service reports
 
-Read-only. The service writes them at least every 15 minutes, and puts the real value back if anyone edits them. If **Last reported on** is more than 30 minutes old, the service may be stopped.
+Read-only. The service writes them at least every 15 minutes, and puts the real value back if anyone edits them. If **Last reported on** is more than 30 minutes old, the service may be stopped. **Installation check** is the exception: it keeps the time of its last check.
 
 | Setting | Shows | Changed by |
 | --- | --- | --- |
@@ -36,6 +36,8 @@ Read-only. The service writes them at least every 15 minutes, and puts the real 
 
 ## Installation check
 
-Every 15 minutes the service checks that it can reach an up-to-date archive database, that the app reads this installation's archive, that it has the permissions it needs, and that the second copy's service user and the archive connection are set up. It also says when the second copy of emails is turned off. **Reported from** lists every problem found.
+After an installation or an update, the service checks every 15 minutes until this shows **OK**, then stops, so that a `test` database can sleep. It checks that it can reach an up-to-date archive database, that the app reads this installation's archive, that it has the permissions it needs, and that the second copy's service user and the archive connection are set up. It also says when the second copy of emails is turned off. **Reported from** lists every problem found.
+
+**Check now:** an Admin opens the **Installation check** row and selects this button to check again at any time. The result shows within a minute or two, longer if the database was asleep.
 
 **Connect the app to this archive:** if the check says the app's archived tables don't read this installation's archive, the archive connection's owner opens the **Installation check** row and selects this button, once. Dataverse lets only the owner change the connection; anyone else is told who the owner is.

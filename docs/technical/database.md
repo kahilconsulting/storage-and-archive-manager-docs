@@ -13,6 +13,7 @@ description: The tables of the archive database, how they relate, and how long t
 arc.Record              one row per archived record, any table
  └─ arc.RecordVersion   one row per archived version, with its SHA-256
      ├─ arc.RecordPart    the version's long text, in parts
+     ├─ arc.RecordJson    the same full record, compressed (from 0.9.6)
      ├─ arc.Row_<table>   the columns shown in the app's lists
      ├─ arc.EmailParty    emails: senders and recipients
      ├─ arc.File          files kept in Dataverse (details only)
@@ -28,6 +29,7 @@ Every table is linked by the record's ID (its Dataverse ID) and the version numb
 | `arc.Record` | Archived record | Table, current version, state (Archived, Restoring, Restored), policy and run, archived on, deleted from Dataverse on, restored on |
 | `arc.RecordVersion` | Version of a record | Size, SHA-256 fingerprint of the full record, part and character counts |
 | `arc.RecordPart` | Part of a long text | Kind (`json` for the full record, `body` for an email message), sequence number, up to 3,900 characters |
+| `arc.RecordJson` | Version, from release 0.9.6 | The full record once more, compressed. Written together with the parts; nothing reads it yet |
 | `arc.Row_<table>` | Version, per archived table | The columns of the table's list in the app: `Row_email`, `Row_contact`, and one per table you add |
 | `arc.EmailParty` | Sender or recipient | Role (From, To, Cc, Bcc), the contact, user or account, its name, the address used |
 | `arc.File` | Stored file | Name, type, size, SHA-256, and where the content is: a row of the Dataverse table `kc_archivedfile` |

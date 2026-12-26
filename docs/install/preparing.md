@@ -5,7 +5,7 @@ description: The checklist for your IT team before installation day, the access 
 
 # Preparing for installation
 
-<p class="lead">The checklist for your IT team: what to prepare, the access the installer needs, and three decisions.</p>
+<p class="lead">The checklist for your IT team: what to prepare, the access the installer needs, and four decisions.</p>
 
 ## Summary
 
@@ -15,7 +15,7 @@ description: The checklist for your IT team before installation day, the access 
 | Azure | A new resource group with Owner for the installer, eight resource providers, Azure Policy checked | Azure subscription administrator |
 | Entra ID | A security group and a service account, with their object IDs | Entra ID administrator |
 | Power Platform | System Administrator for the installer, the SQL Server connector allowed, an alerts mailbox | Power Platform administrator |
-| Decisions | Update access, who turns on deletes, who owns the archive connection | IT and the data owner |
+| Decisions | Database type, update access, who turns on deletes, who owns the archive connection | IT and the data owner |
 
 **Not needed:** any Entra directory role (such as Global Administrator), subscription-level access, other resource groups or environments, app registrations, secrets or certificates, or access to your network or computers.
 
@@ -90,7 +90,7 @@ If Owner isn't allowed, assign **Contributor** plus **Role Based Access Control 
 | Resource | Purpose |
 | --- | --- |
 | Function App, Flex Consumption | The archive service. Accepts no web requests |
-| Azure SQL server and serverless database | The archive. Entra sign-in only |
+| Azure SQL server and database (`test` or `production`) | The archive. Entra sign-in only |
 | Storage account (service) | The service's internal state. Shared key off |
 | Storage account (second copy) and Data Factory | The [second copy](../technical/second-copy.md). Shared key off |
 | Application Insights and Log Analytics | Logs, kept 90 days |
@@ -112,6 +112,16 @@ If Owner isn't allowed, assign **Contributor** plus **Role Based Access Control 
 
 ## Decisions for your organisation
 
+**Which database type.** The install form asks for one:
+
+| | `test` | `production` |
+| --- | --- | --- |
+| Runs | Sleeps after an hour without use | Always on, 2 vCores |
+| First use after a quiet time | Can wait about a minute | No wait |
+| Cost | By use | Fixed. A one-year Azure reservation makes it about a third cheaper |
+
+Choose `production` for the environment your staff work in. It can be changed later, and the archive stays.
+
 **Access to your data.** The installer's access lets them see your data: a System Administrator reads every record, and a resource group Owner can make themselves database administrator. Your agreement with Kahil Consulting should cover this.
 
 **How updates are authorised.** Standing access (quicker updates and support), or access granted per update, for example with Privileged Identity Management (least standing access).
@@ -131,4 +141,4 @@ If Owner isn't allowed, assign **Contributor** plus **Role Based Access Control 
 | Environment URL and organisation ID | Power Platform admin center > Environments > the environment |
 | Alerts mailbox | |
 | Confirmation of the provider, Azure Policy and data policy checks | |
-| Your three decisions | |
+| Your four decisions | |

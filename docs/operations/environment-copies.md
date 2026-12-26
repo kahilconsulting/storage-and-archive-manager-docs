@@ -25,6 +25,6 @@ Dataverse goes back in time; the archive doesn't. Then:
 2. **Check settings, holds and policies:** changes made after the restore point are gone. Recreate holds before turning deletes back on. Each deleting policy needs a new dry run.
 3. **Records deleted after the restore point** are live again. The archive still knows they were deleted, so runs skip them. Decide whether to remove them by hand.
 4. **Records restored after the restore point** are gone again, though the archive still says Restored. Restore them again if needed.
-5. Check **Installation check** shows OK, then turn deletes back on.
+5. Open **Installation check** under Settings and select **Check now**. When it shows OK, turn deletes back on.
 
 Tell Kahil Consulting before restoring an environment with deleting policies.

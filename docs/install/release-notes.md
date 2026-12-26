@@ -7,6 +7,15 @@ description: What changed in each release of Storage and Archive Manager.
 
 <p class="lead">What each release adds or changes, and anything you need to do when you update.</p>
 
+## 0.9.6, 26 December 2026
+
+- **Database Type on the install form:** `test` sleeps when nobody uses it, `production` is always on at a fixed price. See [Preparing for installation](preparing.md#decisions-for-your-organisation).
+- **Check now**, a new button on **Settings > Installation check**, checks the installation when you ask. The service no longer checks every 15 minutes once the result is OK, so a `test` database can sleep and costs less.
+- **A smaller archive database:** the update removes indexes nothing used and compresses others.
+- Each newly archived record is also stored in one compressed copy, which a later release will read. Nothing changes in the app.
+
+**Things to do:** choose **Database Type** on the update form. Every earlier installation has the `test` type. Update when no archive run is active. From an earlier release than 0.9.5, follow the steps under 0.9.4 and 0.9.3 too. Includes everything in 0.9.1 to 0.9.5.
+
 ## 0.9.5, 25 December 2026
 
 - **The second copy costs less to run**, by about half. It checks for work once an hour instead of every 30 minutes, uses Azure's Hot storage tier, and stops its servers as soon as each part of the work is done.
